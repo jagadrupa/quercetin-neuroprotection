@@ -1,0 +1,1 @@
+In each of the three pose B runs, both Trp86 and His447 remained within 4 Å of quercetin in all 200 post-minimisation frames. Neither residue met that cutoff in any pose A run. Because the two pockets were excised separately and restrained, the traces describe local motion around the starting poses. They cannot tell us how often the intact enzyme adopts either state.

@@ -1,0 +1,20 @@
+interface    site seed  mode  score      rmsd  E185  D160  EPJ_min  EPJ_center
+       AB control  123     1  -8.86  0.400081 11.07 10.30     0.15        0.20
+       AB control  456     1  -8.85  0.400073 11.08 10.31     0.14        0.21
+       AB control  789     1  -8.85  0.395761 11.09 10.33     0.14        0.19
+       AB  pocket  123     1  -7.66            5.80  2.86     0.56        6.30
+       AB  pocket  456     1  -7.66            5.80  2.86     0.56        6.30
+       AB  pocket  789     1  -7.66            5.80  2.86     0.56        6.31
+       AB     rim  123     1  -7.86            6.99  4.38     4.54       10.35
+       AB     rim  456     1  -7.85            6.99  4.39     4.54       10.35
+       AB     rim  789     1  -7.86            7.00  4.38     4.54       10.35
+       BC control  123     1  -7.93  0.290406 10.82 10.09     0.15        0.05
+       BC control  456     1  -7.95  0.264576 10.77 10.06     0.11        0.04
+       BC control  789     1  -7.99  0.262926 10.79 10.11     0.06        0.06
+       BC  pocket  123     1  -8.13            6.07  4.21     0.74        6.36
+       BC  pocket  456     1  -8.19            6.12  4.27     0.59        6.26
+       BC  pocket  789     1  -8.17            6.08  4.23     0.65        6.30
+       BC     rim  123     1  -7.56            6.53  3.19     4.66       10.64
+       BC     rim  456     1  -7.57            6.47  3.13     4.67       10.63
+       BC     rim  789     1  -7.57            6.52  3.17     4.65       10.63
+['ACYS187,ATHR146,ATRP145,ATYR184,ATYR191,ATYR91,BALA105,BGLN114,BLEU104,BLEU106,BLEU116,BTRP53,BTYR115', 'ACYS186,ACYS187,AGLU185,ATRP145,ATYR184,ATYR191,ATYR91,BASP160,BGLN55,BLEU116,BSER162,BTRP53', 'AASN92,AGLU185,ATYR184,ATYR91,BGLN55,BGLY163,BILE165,BLEU36,BSER162,BSER34,BTRP53', 'BCYS187,BTHR146,BTRP145,BTYR184,BTYR191,BTYR91,CALA105,CGLN114,CLEU104,CLEU106,CLEU116', 'BCYS186,BCYS187,BGLU185,BTRP145,BTYR184,BTYR191,BTYR91,CGLY163,CLEU116,CTRP53', 'BASN92,BGLU185,BTYR184,BTYR91,CASP160,CGLN55,CGLY163,CILE165,CLEU36,CSER162,CSER34,CTRP53']

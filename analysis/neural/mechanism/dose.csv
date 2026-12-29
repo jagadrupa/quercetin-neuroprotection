@@ -1,0 +1,5 @@
+dose_uM,protein_carbonyls,nitrotyrosine,lipid_HNE,MTT_rescue,morphology
+5,lower,lower,lower,yes,improved
+10,lower,lower,lower,yes,improved
+20,higher,higher,higher,no,apoptotic-like
+40,higher,higher,higher,no,apoptotic-like

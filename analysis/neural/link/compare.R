@@ -1,0 +1,63 @@
+library(edgeR);library(data.table)
+m=fread('../cortex_meta.csv'); raw=as.matrix(read.delim('../cortex.tsv',row.names=1,check.names=F))
+stopifnot(identical(colnames(raw),m$key))
+veh=startsWith(m$drug,'Vehicle-');q=m$drug=='Quercetin'
+raw=raw[rowSums(cpm(raw[,veh|q])>=1)>=5,]
+x=cpm(calcNormFactors(DGEList(raw)),log=T,prior.count=2)
+tg=intersect(fread('../mechanism/modules.csv')[set=='NRF2',gene],rownames(x))
+stopifnot(length(tg)==18)
+z=t(scale(t(x[tg,])))
+prefix=substr(m$key,1,7)
+d=x-rowMeans(x[,veh]); s=colMeans(z)-mean(z[,veh])
+matched=s-sapply(prefix,function(b)mean(s[veh & prefix==b]))
+omit=sapply(tg,function(g)rank(-colMeans(z[tg!=g,!veh])))
+f=data.table(m[!veh,.(drug,geo_accession)],prefix=prefix[!veh],vehicles=sapply(prefix[!veh],function(b)sum(veh & prefix==b)),score=s[!veh],rank=rank(-s[!veh]),matched=matched[!veh],matchedRank=rank(-matched[!veh],na.last="keep"),minimum=apply(omit,1,min),maximum=apply(omit,1,max),positive=colSums(d[tg,!veh]>0),median=apply(d[tg,!veh],2,median),t(d[unique(c('ACHE',tg)),!veh]))
+old=fread('../mechanism/ranks.csv')[set=='NRF2']
+stopifnot(all(f$rank==old$rank),all(f$drug==old$drug))
+fwrite(f,'comparison.csv')
+print(f[grepl('Quercetin|Galantamine|stigmine|Kaempferol|Luteolin|Apigenin',drug),1:16])
+print(f[,.(n=.N,v=vehicles[1]),by=prefix])
+print(cor(f$ACHE,f$score,method='spearman'))
+print(cor(f$ACHE[!q[!veh]],f$score[!q[!veh]],method='spearman'))
+print(tg)
+# Within-prefix ranks centre each rank within its library prefix.
+u=d[,!veh]; y=f$score
+r=t(apply(u,1,rank));yr=rank(y)
+adjust=function(v,b)resid(lm(v~factor(b)))
+rc=t(adjust(t(r),f$prefix));yc=adjust(yr,f$prefix)
+rho=as.vector(cor(t(r),yr));within=as.vector(cor(t(rc),yc))
+stats=data.table(gene=rownames(u),rho,within,meanLogCPM=rowMeans(x),sdLogCPM=apply(u,1,sd))
+stats=stats[!gene%in%tg]
+fwrite(stats,'specificity.csv')
+print(stats[gene%in%c('ACHE','SYN1','MAP2','RBFOX3','SNAP25','SYP','CHAT','SLC5A7','CHRNA7','SLC18A3','TUBB3','NEFL')])
+print(stats[,.(n=.N,lower=sum(rho<=rho[gene=='ACHE']),lowadj=sum(within<=within[gene=='ACHE']))])
+print(f[,.(rho=cor(ACHE,score,method='spearman')),by=prefix])
+print(f[grepl('Quercetin|Galantamine|stigmine',drug),.(drug,HMOX1,NQO1,GCLC,SRXN1,SLC7A11,TXNRD1)])
+print(sum(is.finite(f$matched)))
+print(cor(f$ACHE,f$median,method='spearman'))
+print(cor(f$ACHE,colMeans(z[!tg%in%c('HMOX1','NQO1','GCLC'),!veh]),method='spearman'))
+print(cor(f$ACHE,f$score,method='spearman'))
+markers=c('MAP2','NEFL','RBFOX3','SNAP25','SYN1','SYP','TUBB3')
+neu=colMeans(r[markers,])
+b=f$prefix
+part=function(v)cor(resid(lm(r['ACHE',]~factor(b)+v)),resid(lm(yr~factor(b)+v)))
+print(part(neu));print(sapply(markers,function(g)part(colMeans(r[setdiff(markers,g),]))))
+f[,neuralRank:=neu];fwrite(f,'comparison.csv')
+# Chrna7 lies outside the orthologue filter. Extract from raw mouse counts.
+con=gzfile('../cortical.gz','rt')
+hdr=readLines(con,n=1); dat=grep('\tChrna7\t',readLines(con),value=TRUE);close(con)
+stopifnot(length(dat)==1)
+a=fread(text=paste(hdr,dat,sep='\n'))
+v=as.numeric(unlist(a[,m$key,with=FALSE]))
+fwrite(data.table(drug=m$drug,sample=m$geo_accession,Chrna7_raw=v),'receptor.csv')
+print(range(v));print(f[order(rank)][1:4,.(drug,score,median)])
+print(f[grepl('Quercetin|Galantamine|stigmine',drug),.(drug,matchedRank)])
+capture.output(sessionInfo(),file='session.txt')
+# Expression-wide sensitivity excluding ACHE, markers and NRF2 targets
+other=r[!rownames(r)%in%c('ACHE',tg,markers),]
+pc=eigen(crossprod(other-rowMeans(other)),symmetric=TRUE)$vectors[,1]
+print(part(pc))
+print(cor(pc,neu))
+print(cor(resid(lm(r['ACHE',]~neu)),resid(lm(yr~neu))))
+print(f[order(-median)][drug=='Quercetin'])
+print(rank(-f$median)[q[!veh]])

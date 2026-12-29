@@ -1,0 +1,5 @@
+measure,control,disease,treated,percent_vs_disease,gap_closed_percent
+AChE,0.0066,0.0082,0.0068,-17.07,87.5
+CAT,63.5,27.46,51.46,87.4,66.59
+glucose,95.23,124.29,110.29,-11.26,48.18
+MDA,0.964,1.57,0.99,-36.94,95.71

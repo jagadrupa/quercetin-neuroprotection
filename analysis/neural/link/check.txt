@@ -1,0 +1,131 @@
+Loading required package: limma
+Warning message:
+package ‘edgeR’ was built under R version 4.6.1 
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+calcNormFactors has been renamed to normLibSizes
+                     drug geo_accession  prefix vehicles       score  rank
+                   <char>        <char>  <char>    <int>       <num> <num>
+1:        Galantamine·HBr    GSM2983297 HI.3147        2 -0.21315505   149
+2:  Rivastigmine Tartrate    GSM2983314 HI.3122        1  0.12209721   103
+3: Pyridostigmine Bromide    GSM2983425 HI.3078        1  0.06241725   108
+4:             Kaempferol    GSM2983469 HI.3083        2 -0.54776979   200
+5:              Quercetin    GSM2983471 HI.3083        2  1.41657181     3
+6:               Luteolin    GSM2983472 HI.3139        0  0.69236498    36
+7:               Apigenin    GSM2983473 HI.3083        2 -0.28723030   165
+       matched matchedRank minimum maximum positive      median       ACHE
+         <num>       <num>   <num>   <num>    <num>       <num>      <num>
+1:  0.10152239          87     144     162        7 -0.02167947 -0.3625552
+2: -0.28899004         146      92     115       12  0.06611015 -0.1383880
+3:  0.06467548          96      96     120       13  0.12292364 -1.0217682
+4: -0.24810629         137     187     207        3 -0.18039100  0.4022471
+5:  1.71623531           2       1       4       13  0.15654597 -0.4459353
+6:         NaN          NA      15      59       11  0.14051662  0.6585956
+7:  0.01243320         104     147     175        6 -0.11886842  0.3676375
+          BCL2       CD36       CEBPB
+         <num>      <num>       <num>
+1:  0.08519172 -0.4544620 -0.52125829
+2: -0.02625770 -0.6066334 -0.11659477
+3:  0.25445943 -0.3172588 -0.43741633
+4: -0.27385080 -0.1736811  0.01659514
+5:  0.16152990 -0.5567571  0.15156203
+6: -0.50984053  0.1677325  1.35653544
+7: -0.11731056  0.3240090  0.53247361
+    prefix     n     v
+    <char> <int> <int>
+1: HI.3122    31     1
+2: HI.3147    30     2
+3: HI.3146    21     2
+4: HI.3254     8     0
+5: HI.3139    20     0
+6: HI.3145    31     1
+7: HI.3078    31     1
+8: HI.3083    30     2
+9: HI.3140    16     0
+[1] -0.6281546
+[1] -0.6275467
+ [1] "BCL2"    "CD36"    "CEBPB"   "COX17"   "FAS"     "GCLC"    "HMOX1"  
+ [8] "KEAP1"   "MDM2"    "NQO1"    "PPARG"   "PRDX1"   "PTGDS"   "SCARB1" 
+[15] "SLC7A11" "SQSTM1"  "SRXN1"   "TXNRD1" 
+     gene        rho     within meanLogCPM  sdLogCPM
+   <char>      <num>      <num>      <num>     <num>
+1:   ACHE -0.6281546 -0.5100690   5.731818 0.6369804
+2:   MAP2 -0.7154625 -0.6578554  10.821845 0.1363716
+3:   NEFL -0.7678663 -0.6697113   7.963409 0.3086623
+4: RBFOX3 -0.8408983 -0.7497078   7.363371 0.3011116
+5: SNAP25 -0.8398477 -0.7619137   9.925824 0.2447072
+6:   SYN1 -0.8403076 -0.7493464   9.312294 0.2746330
+7:    SYP -0.8694851 -0.7983338  10.038257 0.2334584
+8:  TUBB3 -0.8073516 -0.7470189   8.959589 0.1968353
+       n lower lowadj
+   <int> <int>  <int>
+1: 11350  2237   2422
+    prefix        rho
+    <char>      <num>
+1: HI.3122 -0.4370968
+2: HI.3147 -0.6120133
+3: HI.3146 -0.5506494
+4: HI.3254 -0.1904762
+5: HI.3139 -0.5097744
+6: HI.3145 -0.3883065
+7: HI.3078 -0.7750000
+8: HI.3083 -0.6204672
+9: HI.3140 -0.5882353
+                     drug     HMOX1       NQO1        GCLC       SRXN1
+                   <char>     <num>      <num>       <num>       <num>
+1:        Galantamine·HBr 0.1850068 0.01082747 -0.03425618 -0.16930690
+2:  Rivastigmine Tartrate 0.2815893 0.18941836  0.06136253  0.08409501
+3: Pyridostigmine Bromide 0.5136822 0.19453954  0.17670372  0.06914355
+4:              Quercetin 2.7073386 0.78053922  0.61675705  2.09696321
+     SLC7A11     TXNRD1
+       <num>      <num>
+1: 0.1026563 0.06851164
+2: 0.4013134 0.14664586
+3: 0.5846062 0.39700781
+4: 1.9957329 1.35953232
+[1] 174
+[1] -0.7045676
+[1] -0.5570755
+[1] -0.6281546
+[1] 0.06184338
+        MAP2         NEFL       RBFOX3       SNAP25         SYN1          SYP 
+0.1392282492 0.0481186992 0.0194277002 0.0303688111 0.0003820962 0.0441070205 
+       TUBB3 
+0.1010666620 
+[1]  331 1212
+          drug    score    median
+        <char>    <num>     <num>
+1: Fenofibrate 1.568275 0.3203015
+2:   Nilotinib 1.511740 0.4866596
+3:   Quercetin 1.416572 0.1565460
+4:  Formoterol 1.278353 0.6024821
+                     drug matchedRank
+                   <char>       <num>
+1:        Galantamine·HBr          87
+2:  Rivastigmine Tartrate         146
+3: Pyridostigmine Bromide          96
+4:              Quercetin           2
+[1] 0.3133529
+[1] 0.9733075
+[1] -0.003793177
+        drug geo_accession  prefix vehicles    score  rank  matched matchedRank
+      <char>        <char>  <char>    <int>    <num> <num>    <num>       <num>
+1: Quercetin    GSM2983471 HI.3083        2 1.416572     3 1.716235           2
+   minimum maximum positive   median       ACHE      BCL2       CD36    CEBPB
+     <num>   <num>    <num>    <num>      <num>     <num>      <num>    <num>
+1:       1       4       13 0.156546 -0.4459353 0.1615299 -0.5567571 0.151562
+        COX17        FAS      GCLC    HMOX1     KEAP1       MDM2      NQO1
+        <num>      <num>     <num>    <num>     <num>      <num>     <num>
+1: -0.2006339 0.04566055 0.6167571 2.707339 0.2065627 0.09744088 0.7805392
+        PPARG     PRDX1      PTGDS    SCARB1  SLC7A11    SQSTM1    SRXN1
+        <num>     <num>      <num>     <num>    <num>     <num>    <num>
+1: -0.2158365 0.3752895 -0.4442593 -0.199512 1.995733 0.1253889 2.096963
+     TXNRD1 neuralRank
+      <num>      <num>
+1: 1.359532        138
+[1] 66

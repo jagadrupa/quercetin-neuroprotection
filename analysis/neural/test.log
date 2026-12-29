@@ -1,0 +1,36 @@
+Warning message:
+package ‘edgeR’ was built under R version 4.6.1 
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+calcNormFactors has been renamed to normLibSizes
+Differentiating 5066 
+Proliferating 5865 
+DifferentiatingAll 4951 
+ProliferatingAll 5827 
+                    k      d     n    up  down   opp      score     p   adj
+               <char> <char> <num> <int> <int> <int>      <num> <num> <num>
+1:             Cortex Shared   100    52    89    71  0.1345040  0.60    NA
+2:            Run3083 Shared   100    52    89    56  0.6680060  1.00    NA
+3:    Differentiating Shared   100    46    76    52  0.2484806  0.95  0.95
+4:      Proliferating Shared   100    44    77    72 -0.1871412  0.15  0.30
+5: DifferentiatingAll Shared   100    57    86    65  0.1223087  0.80    NA
+6:   ProliferatingAll Shared   100    57    86    83 -0.2057506  0.10    NA
+                 k     n    up opposite agree
+            <char> <int> <int>    <int> <int>
+1:          Cortex    34    23       14    23
+2: Differentiating    34    25       14    23
+3:   Proliferating    34    26       15    23
+    method genes  rank      treated      control
+    <char> <int> <num>        <num>        <num>
+1:  common    34     1    1.0917251   -0.1643069
+2:    full    40     1    0.8617454   -0.1246414
+3: centred    34     1    1.0559156   -0.1605167
+4:  median    34    29    0.4988193   -0.2421846
+5:  noNQO1    33     1    1.0639187   -0.1619812
+6:   rawFC    34     1    6.0709194    5.8163487
+7:    rank    34     3 7264.5441176 6979.6617647

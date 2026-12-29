@@ -1,0 +1,15 @@
+Proposed cholinergic routes to antioxidant defence
+
+Quercetin could increase acetylcholine availability by inhibiting acetylcholinesterase (AChE) or modulate the α7 nicotinic acetylcholine receptor (α7 nAChR) directly. The dashed arrows illustrate how either route might influence NRF2-dependent gene expression and limit oxidative injury. The illustration is schematic. The computational analyses did not establish these causal links or measure neuronal survival.
+
+Computational evidence
+All nine top-ranked quercetin poses contacted the AChE gorge entrance in searches across zebrafish, human and mouse structures. Docking to the α7 chimera (PDB 3SQ6) yielded peripheral poses with epibatidine present. In our reanalysis of mouse cortical RNA data (GSE110256, one sample per treatment), quercetin ranked first among 218 compounds for the mean standardised expression of Hmox1, Txnrd1, Gclc and Osgin1. We selected these genes from published experiments using GTS-21 in astrocytes (PMID 28950908). The score also tracked broader NRF2 activity and cannot identify which receptor, if any, mediated the response.
+
+https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE110256
+https://pubmed.ncbi.nlm.nih.gov/28950908/
+https://www.rcsb.org/structure/3SQ6
+
+Figure details
+AChE scores are the median top-ranked Vina scores from three docking searches per structure. They are model scores and do not measure inhibition. In the α7 chimera, none of the six top-ranked peripheral poses with epibatidine retained placed quercetin within 4 Å of both the Glu185 and Asp160 carboxylates. This result applies to the tested positions and receptor conformation. Protein symbols are schematic.
+
+Bars show log2 RNA changes after eight hours relative to nine vehicle controls. The four-gene rank uses standardised expression, with one sample per compound. The schematic neuron illustrates a hypothesis. The public data came from mixed cortical cultures and do not establish the cell type responsible for the RNA response.

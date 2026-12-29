@@ -1,0 +1,4 @@
+target,seed,ligand_RMSD_A,CA_RMSD_A,Rg_A,SASA_A2,width_A,hbonds,contact_residues,MMGBSA_kcal_mol,mean_CA_RMSF_A
+mouse,11,0.399,0.151,10.383,4157.138,9.968,3.295,16.675,-25.062,0.148
+mouse,22,0.392,0.154,10.386,4149.872,9.987,3.23,16.725,-25.537,0.151
+mouse,33,0.344,0.152,10.383,4157.826,9.969,3.225,16.875,-25.023,0.149

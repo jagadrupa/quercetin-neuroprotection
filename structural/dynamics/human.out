@@ -1,0 +1,79 @@
+-I: Adding AMBERHOME/dat/leap/prep to search path.
+-I: Adding AMBERHOME/dat/leap/lib to search path.
+-I: Adding AMBERHOME/dat/leap/parm to search path.
+-I: Adding AMBERHOME/dat/leap/cmd to search path.
+-f: Source leap.in.
+
+Welcome to LEaP!
+(no leaprc in search path)
+Sourcing: ./leap.in
+----- Source: AMBERHOME/dat/leap/cmd/leaprc.protein.ff14SB
+----- Source of AMBERHOME/dat/leap/cmd/leaprc.protein.ff14SB done
+Log file: ./leap.log
+Loading parameters: AMBERHOME/dat/leap/parm/parm10.dat
+Reading title:
+PARM99 + frcmod.ff99SB + frcmod.parmbsc0 + OL3 for RNA
+Loading parameters: AMBERHOME/dat/leap/parm/frcmod.ff14SB
+Reading force field modification type file (frcmod)
+Reading title:
+ff14SB protein backbone and sidechain parameters
+Loading library: AMBERHOME/dat/leap/lib/amino12.lib
+Loading library: AMBERHOME/dat/leap/lib/aminoct12.lib
+Loading library: AMBERHOME/dat/leap/lib/aminont12.lib
+----- Source: AMBERHOME/dat/leap/cmd/leaprc.gaff2
+----- Source of AMBERHOME/dat/leap/cmd/leaprc.gaff2 done
+Log file: ./leap.log
+Loading parameters: AMBERHOME/dat/leap/parm/gaff2.dat
+Reading title:
+AMBER General Force Field for organic molecules (Version 2.2.30, Oct 2025)
+Using H(N)-modified Bondi radii
+Loading parameters: ./q.frcmod
+Reading force field modification type file (frcmod)
+Reading title:
+Remark line goes here
+Loading Mol2 file: ./q.mol2
+Reading MOLECULE named QUE
+Loading PDB file: ./protein.pdb
+  Added missing heavy atom: .R<CPRO 255>.A<OXT 15>
+  Added missing heavy atom: .R<CASP 485>.A<OXT 13>
+  Added missing heavy atom: .R<CALA 530>.A<OXT 11>
+  total atoms in file: 4130
+  Leap added 4020 missing atoms according to residue templates:
+       3 Heavy
+       4017 H / lone pairs
+Checking Unit.
+
+AMBERHOME/bin/teLeap: Warning!
+The unperturbed charge of the unit (-9.999000) is not zero.
+
+AMBERHOME/bin/teLeap: Note.
+Ignoring the warning from Unit Checking.
+
+Building topology.
+Building atom parameters.
+Building bond parameters.
+Building angle parameters.
+Building proper torsion parameters.
+Building improper torsion parameters.
+ total 1787 improper torsions applied
+Building H-Bond parameters.
+Incorporating Non-Bonded adjustments.
+Not Marking per-residue atom chain types.
+Marking per-residue atom chain types.
+  (Residues lacking connect0/connect1 - 
+   these don't have chain types marked:
+
+	res	total affected
+
+	CALA	1
+	CASP	1
+	CPRO	1
+	NASN	1
+	NGLU	1
+	NPRO	1
+	QUE	1
+  )
+ (no restraints)
+	Quit
+
+Exiting LEaP: Errors = 0; Warnings = 1; Notes = 1.

@@ -1,0 +1,66 @@
+Loading required package: limma
+Warning message:
+package ‘edgeR’ was built under R version 4.6.1 
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+calcNormFactors has been renamed to normLibSizes
+calcNormFactors has been renamed to normLibSizes
+             drug    panel panelRank higher
+           <char>    <num>     <num>  <num>
+1:      Quercetin 4.023679         1      4
+2:     Formoterol 3.055733         2      4
+3:       Luteolin 2.518386         3      4
+4:    Doxepin·HCl 2.316678         4      4
+5:   Lansoprazole 2.203719         5      4
+6: Nitrofurantoin 2.193546         6      4
+                     drug      HMOX1      TXNRD1        GCLC       OSGIN1
+                   <char>      <num>       <num>       <num>        <num>
+1:        Galantamine·HBr  0.1850068  0.06851164 -0.03425618  0.288925963
+2:  Rivastigmine Tartrate  0.2815893  0.14664586  0.06136253  0.005114526
+3: Pyridostigmine Bromide  0.5136822  0.39700781  0.17670372  0.277440313
+4:   Varenicline Tartrate -0.7646409 -0.33871465 -0.20089911 -0.408659807
+5:              Quercetin  2.7073386  1.35953232  0.61675705  2.048774989
+         Chrna7      panel panelRank medianRank adjRank bothRank minus_rank
+          <num>      <num>     <num>      <num>   <num>    <num>      <num>
+1: 0.0123364176  0.2675145       114        109     130       39        165
+2: 0.2325825611  0.2913145       113        113      98      113        100
+3: 0.1296684015  0.8654661        68         65     141       26        128
+4: 0.0008879034 -1.0245319       210        212     200      213        212
+5: 0.3721120462  4.0236786         1          1       1        1          5
+   without_HMOX1 without_TXNRD1 without_GCLC without_OSGIN1
+           <num>          <num>        <num>          <num>
+1:           115            111          106            125
+2:           117            115          114            108
+3:            64             77           69             66
+4:           210            209          214            210
+5:             1              1            1              1
+[1] 105
+[1] 0.9217337
+[1] -0.269845
+[1] 0.09336316
+[1] 0.1739871
+[1] 3060  689    5 1277
+      score  adjAche  adjBoth
+      <num>    <num>    <num>
+1: 1.416572 3.403464 3.901663
+            drug    excess excessRank
+          <char>     <num>      <num>
+1:     Quercetin 2.4522174          1
+2:      Luteolin 2.0569838          2
+3: Methazolamide 1.1311464          3
+4:    Formoterol 0.8266369          4
+5:   Ziprasidone 0.7035077          5
+     excess excessRank
+      <num>      <num>
+1: 2.452217          1
+     Chrna7       ACHE
+      <num>      <num>
+1: 0.372112 -0.4459353
+       pair pairRank
+      <num>    <num>
+1: 4.639722        1

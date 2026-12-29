@@ -1,0 +1,4 @@
+target,compound,min,median,max,max_pose_RMSD_A,entrance_runs,deep_runs
+fish,quercetin,-10.399,-10.371,-10.369,0.075,3,3
+human,quercetin,-10.182,-10.179,-10.166,0.042,3,3
+mouse,quercetin,-9.685,-9.66,-8.438,12.584,3,3

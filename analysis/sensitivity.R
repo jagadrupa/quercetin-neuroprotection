@@ -1,0 +1,26 @@
+source('reversal.R')
+common=Reduce(intersect,lapply(st[Q],names))
+shared=lapply(Q,function(q){
+ s=st[[q]]
+ ns=names(cons);up=intersect(head(names(sort(cons,decreasing=T)),100),common);dn=intersect(head(names(sort(cons)),100),common)
+ data.frame(q,up=length(up),down=length(dn),opposite=mean(c(s[up]<0,s[dn]>0)),rho=cor(cons[intersect(ns,common)],s[intersect(ns,common)],method='spearman'))
+})
+print(rbindlist(shared));put(rbindlist(shared),'common')
+sens=rbindlist(lapply(c('Bulk_hip','LCM_HIP',Q),function(m){
+ idx=ids2indices(sets,names(st[[m]]));idx=idx[lengths(idx)>=5]
+ p=cameraPR(st[[m]],idx,use.ranks=T,inter.gene.cor=.05)
+ data.frame(model=m,path=rownames(p),p)
+}));put(sens,'camera05')
+print(sens[path%in%c('Oxidative Phosphorylation','Myc Targets V1','Unfolded Protein Response','mTORC1 Signaling'),.(model,path,FDR)])
+qn=lapply(c('Bulk_hip','LCM_HIP'),function(nm){
+ x=a$X[[nm]];m=as.matrix(a$samples[[nm]][,-1])
+ mod=eBayes(lmFit(normalizeBetweenArrays(x,method='quantile'),m),trend=T)
+ setNames(mod$t[,2],rownames(x))
+})
+co=(qn[[1]]+qn[[2]][names(qn[[1]])])/2
+co=co[qn[[1]]*qn[[2]][names(qn[[1]])]>0]
+test=rbindlist(lapply(Q,function(q){
+ s=st[[q]];u=intersect(head(names(sort(co,decreasing=T)),100),names(s));d=intersect(head(names(sort(co)),100),names(s))
+ data.frame(q,up=length(u),down=length(d),opposite=mean(c(s[u]<0,s[d]>0)))
+}));put(test,'quantile');print(test)
+writeLines(capture.output(sessionInfo()),"results/session.txt")
